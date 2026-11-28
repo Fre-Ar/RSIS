@@ -8,13 +8,15 @@ proctype User()
 proctype Elevator(byte id)
 {
  button_pressed; /* wait for the user */
- if
- :: assigned_elevator == 0 ->
- assigned_elevator = id;
- printf("Elevator %d moving and serving the request\n", id)
- :: else ->
- printf("Elevator %d is not selected\n", id)
- fi
+ atomic {
+    if
+    :: assigned_elevator == 0 ->
+    assigned_elevator = id;
+    printf("Elevator %d moving and serving the request\n", id)
+    :: else ->
+    printf("Elevator %d is not selected\n", id)
+    fi
+ }
 }
 init
 {
