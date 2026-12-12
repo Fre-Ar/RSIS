@@ -29,15 +29,17 @@ proctype Receiver(byte id)
 {
     Msg m1; Msg m2;
     do
-    :: toR ? m1 ->
-        atomic {
+    :: atomic {
+            (id != last_id && len(toR) > 0) ->
+            toR ? m1;
             if
-            :: (id == last_id) -> duplicated = true
+            // should never fire, sanity check
+            :: (id == last_id) -> duplicated = true   
             :: else -> skip
             fi;
             last_id = id;
             turn = RECEIVER
-        };
+       };
         if
         :: m1.tp == REQ ->
             m2.a[0] = m1.a[0]; m2.a[1] = id; m2.tp = ACK;
