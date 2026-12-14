@@ -52,3 +52,5 @@ proctype Receiver(byte id)
 init { run Sender(); run Receiver(0); run Receiver(1); run Receiver(2); }
 
 ltl Q1 { [] !duplicated }
+
+ltl Q3 {[]<>(last_id == 0 && turn == RECEIVER) && []<>(last_id == 1 && turn == RECEIVER) && []<>(last_id == 2 && turn == RECEIVER) }
